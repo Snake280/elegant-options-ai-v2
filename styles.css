@@ -1,0 +1,793 @@
+/* Base Styles & Typography */
+:root {
+    /* New Teal/Petroleum Palette */
+    --primary-color: #0E2A47;
+    --secondary-color: #00A99D;
+    --text-color: #212121;
+    --light-text-color: #DEDEDE;
+    --background-color: #121212;
+    --dark-background: #121212;
+    --light-bg-soft: #181818;
+    --card-dark-bg: #1C1C1C;
+    --accent-check: #00A99D;
+    --font-family: 'Noto Kufi Arabic', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.7; 
+    color: var(--light-text-color);
+    background-color: var(--background-color);
+    direction: rtl; 
+    text-align: right;
+    font-size: 1.1em;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0; 
+}
+
+/* --- Transitions for dynamic elements (Uniform) --- */
+.cta-button, .feature-card, .service-card, .plan-card, .detail-card, .nav-link-button, .feature-box, .feature-item {
+    transition: all 0.4s ease-in-out; 
+}
+
+/* --- Buttons & CTAs --- */
+.cta-button {
+    padding: 14px 30px; 
+    border-radius: 15px; 
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); 
+    font-size: 1em;
+    text-decoration: none !important;
+}
+
+.primary-cta {
+    background-color: var(--secondary-color);
+    color: var(--dark-background); 
+    border: 3px solid var(--secondary-color); 
+}
+
+.primary-cta:hover {
+    background-color: var(--primary-color); 
+    color: var(--light-text-color);
+    transform: translateY(-4px); 
+    box-shadow: 0 12px 30px rgba(0, 169, 157, 0.6); 
+    text-decoration: none; 
+}
+
+/* --- Navigation Bar - (Sleek, Centered, Rounded) --- */
+.main-nav {
+    background-color: var(--card-dark-bg); 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    padding: 20px 0; 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    text-align: center; 
+    border-bottom: 1px solid rgba(0, 169, 157, 0.3);
+}
+
+.nav-content-centered {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 30px; 
+}
+
+.nav-link-button {
+    color: var(--light-text-color); 
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 20px; 
+    border-radius: 30px; 
+    border: 2px solid transparent;
+    font-size: 1em;
+}
+
+.nav-link-button.active {
+    background-color: var(--secondary-color);
+    color: var(--dark-background);
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 10px rgba(0, 169, 157, 0.3);
+}
+
+.nav-link-button:hover {
+    background-color: var(--dark-background);
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 10px rgba(0, 169, 157, 0.3);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background-color: var(--dark-background);
+    color: var(--light-text-color);
+    padding: 120px 0; 
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero-content h2 {
+    font-size: 3.8em; 
+    margin-bottom: 30px;
+    line-height: 1.2;
+    color: var(--secondary-color);
+}
+
+.hero-content p {
+    font-size: 1.4em; 
+    margin-bottom: 50px;
+    color: var(--light-text-color); 
+}
+
+/* --- General Section Styling (Consistent Headings) --- */
+section {
+    padding: 80px 0; 
+}
+
+section h3 {
+    text-align: center;
+    font-size: 3em; 
+    margin-bottom: 60px;
+    color: var(--light-text-color); 
+    font-weight: 700;
+}
+
+.service-detail-section:nth-child(even), .why-us-section {
+    background-color: var(--light-bg-soft); 
+}
+
+.service-detail-section:nth-child(odd), .additional-services-section, .plans-section {
+    background-color: var(--dark-background);
+}
+
+section h3::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 5px; 
+    background-color: var(--secondary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* --- WHY US SECTION (Features) - HORIZONTAL LAYOUT --- */
+.features-grid {
+    display: flex;
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    gap: 30px; 
+}
+
+.feature-card {
+    flex-basis: 22%;
+    min-width: 250px;
+    background-color: var(--card-dark-bg);
+    color: var(--light-text-color);
+    padding: 35px; 
+    border-radius: 20px; 
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+    border: 3px solid var(--secondary-color); 
+}
+
+.feature-card i {
+    font-size: 3em; 
+    color: var(--secondary-color); 
+    margin-bottom: 15px;
+}
+
+.feature-card h4 {
+    font-size: 1.6em; 
+    margin-bottom: 10px;
+    color: var(--light-text-color);
+}
+
+.feature-card p {
+    font-size: 1em; 
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 169, 157, 0.5);
+    border-color: var(--primary-color); 
+}
+
+/* --- SERVICE DETAIL SECTIONS (Feature Boxes) - HORIZONTAL LAYOUT --- */
+.service-intro {
+    color: var(--light-text-color); 
+    font-size: 1.2em;
+    margin-bottom: 50px;
+}
+
+.features-split-grid {
+    display: flex;
+    gap: 40px; 
+}
+
+.feature-box {
+    flex: 1;
+    padding: 35px;
+    border-radius: 20px;
+    border: 3px solid var(--secondary-color); 
+    background-color: var(--card-dark-bg);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    color: var(--light-text-color);
+}
+
+.feature-box:hover {
+    transform: translateY(-4px); 
+    box-shadow: 0 12px 30px rgba(0, 169, 157, 0.4);
+}
+
+.feature-box h4 {
+    color: var(--secondary-color); 
+    font-size: 1.8em;
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.benefits-box {
+    background-color: var(--dark-background); 
+}
+
+.feature-box ul {
+    list-style: none;
+    padding-right: 0;
+}
+
+.feature-box ul li {
+    color: var(--light-text-color); 
+    padding: 12px 0; 
+    font-size: 1.1em;
+    position: relative;
+    padding-right: 35px; 
+}
+
+.feature-box ul li::before {
+    content: "\f058"; 
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--secondary-color); 
+    position: absolute;
+    right: 0;
+    top: 14px;
+    font-size: 1.1em; 
+}
+
+.comparison-note {
+    background-color: var(--dark-background);
+    color: var(--light-text-color);
+    padding: 25px;
+    border-radius: 20px; 
+    border-right: 6px solid var(--secondary-color); 
+    margin-top: 40px;
+}
+
+/* --- ADDITIONAL SERVICES SECTION (FEATURE ITEMS) - HORIZONTAL LAYOUT --- */
+.additional-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-item {
+    background-color: var(--card-dark-bg);
+    color: var(--light-text-color);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--secondary-color);
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 169, 157, 0.4);
+    border-color: var(--primary-color);
+}
+
+/* --- CORE POSITIONING SECTION (Goals) - HORIZONTAL LAYOUT --- */
+.goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.goals-grid div {
+    background-color: var(--card-dark-bg);
+    padding: 25px;
+    border-radius: 15px;
+    border-right: 5px solid var(--secondary-color);
+    font-size: 1.1em;
+    color: var(--light-text-color);
+}
+
+.goals-grid div::before {
+    content: "\f058"; 
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--secondary-color); 
+    margin-left: 10px;
+    font-size: 1.1em;
+}
+
+/* --- PLANS SECTION (Summary) - HORIZONTAL LAYOUT --- */
+.plans-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.plan-card {
+    flex: 1;
+    min-width: 300px;
+    background-color: var(--card-dark-bg);
+    color: var(--light-text-color);
+    padding: 40px 30px; 
+    border-radius: 25px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    border: 4px solid var(--secondary-color);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.plan-card .features-list {
+    flex-grow: 1;
+    margin-bottom: 30px;
+}
+
+.plan-card .plan-cta {
+    margin-top: auto;
+}
+
+.plan-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 169, 157, 0.5);
+}
+
+.plan-card h4 {
+    color: var(--secondary-color);
+    font-size: 2.2em;
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.plan-card .price {
+    font-size: 4em;
+    margin-bottom: 40px;
+}
+
+.plan-card .features-list p {
+    color: var(--secondary-color);
+    font-size: 1.1em;
+    margin-bottom: 15px;
+}
+
+.plan-card .features-list ul {
+    list-style: none;
+    padding-right: 0;
+}
+
+.plan-card .features-list ul li {
+    color: var(--light-text-color);
+    padding: 12px 0;
+    font-size: 1.1em;
+    padding-right: 35px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+    position: relative;
+}
+
+.plan-card .features-list ul li::before {
+    content: "\f058"; 
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--secondary-color);
+    position: absolute;
+    right: 0;
+    top: 15px;
+    font-size: 1.1em;
+}
+
+.plan-card .plan-cta {
+    border-radius: 30px; 
+}
+
+.plan-card .plan-cta:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-4px); 
+}
+
+/* --- تفاصيل الباقات المنفصلة (Detail Cards) --- */
+.plan-details-section {
+    padding: 80px 0;
+}
+
+.detail-card {
+    background-color: var(--card-dark-bg);
+    color: var(--light-text-color);
+    padding: 50px;
+    border-radius: 30px; 
+    box-shadow: 0 12px 50px rgba(0, 0, 0, 0.7);
+    border: 4px solid var(--secondary-color); 
+}
+
+.detail-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.8);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 30px; 
+}
+
+.detail-card .card-content { 
+    padding-bottom: 40px; 
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1); 
+    margin-bottom: 40px; 
+}
+
+.card-header h4 {
+    color: var(--secondary-color);
+    font-size: 2.2em;
+}
+
+.card-header i {
+    color: var(--secondary-color);
+    font-size: 2.5em;
+}
+
+.card-header .plan-price {
+    font-size: 1.6em;
+}
+
+.description {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    color: var(--light-text-color);
+}
+
+.features-columns {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.features-list-details {
+    flex: 1; 
+    min-width: 45%;
+    list-style: none;
+    padding-right: 0;
+}
+
+.features-list-details li {
+    color: var(--light-text-color);
+    padding: 12px 0;
+    font-size: 1.1em;
+    padding-right: 35px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+    position: relative;
+}
+
+.features-list-details li::before {
+    content: "\f058"; 
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--secondary-color);
+    position: absolute;
+    right: 0;
+    top: 15px;
+    font-size: 1.1em;
+}
+
+.detail-cta {
+    width: 350px; 
+    margin: 0 auto 0;
+}
+
+/* --- Footer Styling --- */
+.main-footer {
+    background-color: var(--dark-background);
+    padding: 50px 0 20px;
+    border-top: 1px solid rgba(0, 169, 157, 0.2);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-col h4 {
+    color: var(--secondary-color);
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.footer-col p, .footer-col li {
+    color: var(--light-text-color);
+    font-size: 1em;
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col a {
+    color: var(--light-text-color);
+    text-decoration: none;
+}
+
+.footer-col a:hover {
+    color: var(--secondary-color);
+}
+
+.social-icons a {
+    font-size: 1.8em;
+    margin-left: 15px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.footer-bottom p {
+    color: var(--light-text-color);
+    opacity: 0.7;
+    font-size: 0.9em;
+}
+
+/* --- Media Queries for Full Responsiveness --- */
+@media (max-width: 992px) {
+    body {
+        font-size: 0.95em;
+    }
+    
+    .container {
+        width: 95%;
+        padding: 30px 0;
+    }
+    
+    .hero-section {
+        padding: 80px 0;
+    }
+    
+    .hero-content h2 {
+        font-size: 2.2em;
+        margin-bottom: 20px;
+    }
+    
+    .hero-content p {
+        font-size: 1.2em;
+        margin-bottom: 30px;
+    }
+    
+    section {
+        padding: 60px 0;
+    }
+    
+    section h3 {
+        font-size: 2em;
+        margin-bottom: 40px;
+    }
+    
+    .service-block h3 {
+        font-size: 1.8em;
+    }
+    
+    .features-grid, .features-split-grid, .features-columns { 
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    /* Keep plans horizontal on tablet */
+    .plans-grid {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 20px;
+        padding-bottom: 20px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .feature-card, .feature-box, .detail-card, .feature-item, .features-list-details {
+        min-width: 100%;
+        flex-basis: 100%;
+    }
+    
+    .plan-card {
+        min-width: 280px;
+        flex-shrink: 0;
+        scroll-snap-align: center;
+    }
+    
+    .feature-card {
+        padding: 25px;
+    }
+    
+    .feature-card h4 {
+        font-size: 1.4em;
+    }
+    
+    .feature-box {
+        padding: 25px;
+    }
+    
+    .feature-box h4 {
+        font-size: 1.5em;
+    }
+    
+    .plan-card {
+        padding: 30px 20px;
+        min-height: auto;
+    }
+    
+    .plan-card h4 {
+        font-size: 1.8em;
+    }
+    
+    .plan-card .price {
+        font-size: 3em;
+        margin-bottom: 30px;
+    }
+    
+    .plan-card .plan-cta {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 1.1em;
+    }
+    
+    .detail-card {
+        padding: 30px 20px;
+    }
+    
+    .card-header h4 {
+        font-size: 1.8em;
+    }
+    
+    .card-header .plan-price {
+        font-size: 1.3em;
+    }
+    
+    .nav-content-centered {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .nav-link-button {
+        flex-grow: 1;
+        text-align: center;
+        padding: 10px 15px;
+        font-size: 0.9em;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .detail-cta {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 1.1em;
+        margin-top: 0;
+    }
+    
+    .cta-button {
+        padding: 14px 25px;
+        font-size: 1em;
+    }
+    
+    .goals-grid {
+        gap: 20px;
+    }
+    
+    .additional-features-grid {
+        gap: 20px;
+    }
+    
+    .feature-item {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        font-size: 0.9em;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.8em;
+    }
+    
+    .hero-content p {
+        font-size: 1.1em;
+    }
+    
+    section h3 {
+        font-size: 1.7em;
+    }
+    
+    .nav-link-button {
+        font-size: 0.85em;
+        padding: 8px 12px;
+    }
+    
+    /* Keep plans horizontal on mobile with scroll */
+    .plans-grid {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 15px;
+        padding-bottom: 20px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .plan-card {
+        min-width: 280px;
+        max-width: 280px;
+        flex-shrink: 0;
+        padding: 25px 15px;
+        scroll-snap-align: center;
+    }
+    
+    .plan-card h4 {
+        font-size: 1.6em;
+    }
+    
+    .plan-card .price {
+        font-size: 2.5em;
+    }
+    
+    .plan-card .plan-cta {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 1em;
+    }
+    
+    .detail-card {
+        padding: 25px 15px;
+    }
+    
+    .card-header h4 {
+        font-size: 1.5em;
+    }
+    
+    .feature-card i {
+        font-size: 2.5em;
+    }
+    
+    .feature-card h4 {
+        font-size: 1.3em;
+    }
+}
